@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайты для небольшого бизнеса</title>
+<meta name="description" content="Лендинги, визитки и сайты с записью или бронированием. Рабочие примеры, понятная цена до начала, проверка по тестовой ссылке.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc917'/%3E%3Cpath d='M7 11h18M7 17h12M7 23h7' stroke='%2317130a' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root { --sun: #ffc917; --ink: #17130a; --grey: #5a5446; --line: #ddd6c5; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.6 Onest, "Segoe UI", sans-serif; color: var(--ink); background: #fff; overflow-x: clip; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 44px); }
+h1, h2, h3 { margin: 0; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; font-weight: 800; }
+h1 { font-size: clamp(40px, 5.6vw, 70px); }
+h2 { font-size: clamp(32px, 4.2vw, 52px); }
+h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.btn { display: inline-block; border: 0; border-radius: 10px; padding: 17px 24px; font: 600 17px/1.1 Onest, sans-serif; background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #3a3322; }
+.go { font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 2px; padding-block: 12px; }
+
+.top { background: var(--sun); }
+nav { display: flex; align-items: center; gap: 28px; padding-block: 20px; }
+nav strong { margin-right: auto; font-size: 19px; }
+nav a { text-decoration: none; font-weight: 600; padding-block: 10px; }
+nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.hero { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(20px, 3vw, 44px) clamp(56px, 7vw, 96px); }
+.hero p { margin: 22px 0 28px; font-size: 19px; max-width: 40ch; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.pair { position: relative; padding: 0 0 7% 0; }
+.screen { border-radius: 12px; overflow: hidden; background: var(--ink); padding: 26px 0 0; position: relative; }
+.screen::before { content: ""; position: absolute; left: 14px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #fff8; box-shadow: 15px 0 #fff8, 30px 0 #fff8; }
+.phone { position: absolute; width: 25%; border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: var(--ink); }
+.phone img { border-radius: 20px; }
+.pair .phone { right: -1.5%; bottom: 0; }
+
+.lead { padding-block: clamp(48px, 6vw, 84px) clamp(32px, 4vw, 52px); }
+.lead .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 60px; align-items: end; }
+.lead p { font-size: 19px; color: var(--grey); max-width: 46ch; }
+.work { padding-block: clamp(44px, 6vw, 80px); color: #fff; }
+.work .wrap { display: grid; grid-template-columns: 1.45fr 1fr; gap: 32px clamp(36px, 5vw, 76px); align-items: center; }
+.work:nth-of-type(odd) .shot { order: 2; }
+.work:nth-of-type(odd) .wrap { grid-template-columns: 1fr 1.45fr; }
+.work .shot { position: relative; padding-bottom: 6%; }
+.work .phone { width: 22%; right: 4%; bottom: 0; }
+.work ul { list-style: none; margin: 22px 0 26px; padding: 0; }
+.work li { padding: 11px 0; border-top: 1px solid #ffffff4d; }
+.work .kind { margin-top: 12px; font-size: 18px; }
+.work .btn { background: #fff; color: var(--ink); }
+.work .btn:hover { background: var(--sun); }
+
+.how { padding-block: clamp(52px, 7vw, 96px); }
+.how ol { list-style: none; margin: 38px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.how li { padding: 22px 24px 26px 0; border-top: 8px solid var(--line); }
+.how li.pay { border-color: var(--sun); }
+.how li p { margin-top: 8px; color: var(--grey); }
+.how li b { display: inline-block; margin-top: 14px; background: var(--sun); padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+
+.faq { background: #f4efe2; padding-block: clamp(52px, 7vw, 92px); }
+.faq .wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px 60px; }
+details { border-top: 1px solid #cfc6ae; }
+details:last-child { border-bottom: 1px solid #cfc6ae; }
+summary { cursor: pointer; font-weight: 600; font-size: 19px; padding: 18px 0; }
+details p { padding: 0 0 20px; max-width: 62ch; }
+
+.talk { background: var(--sun); padding-block: clamp(52px, 7vw, 96px); }
+.talk .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 34px clamp(36px, 6vw, 84px); align-items: start; }
+.talk p { margin-top: 18px; font-size: 19px; max-width: 38ch; }
+form { background: #fff; border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+form label, legend { font-weight: 600; padding: 0; }
+select, input[type=text], textarea { display: block; width: 100%; margin-top: 7px; min-height: 52px; font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+textarea { resize: vertical; line-height: 1.5; }
+.wide { grid-column: 1 / -1; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+fieldset label { font-weight: 400; display: flex; gap: 9px; align-items: center; min-height: 44px; }
+fieldset input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+#said { font-size: 16px; margin: 0; max-width: none; }
+.setup { background: #b3200d; color: #fff; padding: 12px 16px; text-align: center; font-weight: 600; }
+footer { background: var(--ink); color: #fff; padding-block: 28px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+@media (max-width: 900px) {
+  .hero, .lead .wrap, .work .wrap, .work:nth-of-type(odd) .wrap, .faq .wrap, .talk .wrap { grid-template-columns: 1fr; }
+  .work:nth-of-type(odd) .shot { order: 0; }
+  .how ol { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  nav a:not(:last-child) { display: none; }
+}
+@media (max-width: 520px) { .how ol, form { grid-template-columns: 1fr; } .phone { border-width: 4px; border-radius: 16px; } .phone img { border-radius: 12px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<p class="setup" id="setup" hidden>Впишите своё имя и Telegram в файл contacts.js, и эта строка исчезнет.</p>
+<header class="top"><div class="wrap">
+  <nav><strong data-name>Разработка сайтов</strong><a href="#works">Работы</a><a href="#how">Как работаю</a><a href="#faq">Вопросы</a><a href="#talk">Обсудить сайт</a></nav>
+  <div class="hero">
+    <div>
+      <h1>Сайты для небольшого бизнеса</h1>
+      <p>Делаю лендинги, визитки и сайты с записью или бронированием. Цену называю до начала, готовый сайт сначала проверяете вы.</p>
+      <div class="acts"><a class="btn" href="#talk">Обсудить сайт</a><a class="go" href="#works">Посмотреть работы</a></div>
+    </div>
+    <div class="pair">
+      <div class="screen"><img src="img/baza.jpg" width="1600" height="1000" alt="Сайт базы отдыха: домики у озера на закате"></div>
+      <div class="phone"><img src="img/detailing-m.jpg" width="624" height="1280" alt="Сайт детейлинг-центра на телефоне"></div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<div class="lead" id="works"><div class="wrap"><h2>Работы, которые можно потрогать</h2><p>Это демо-проекты: компании вымышлены, а сайты настоящие. Откройте любой, посчитайте цену, выберите даты, заполните форму.</p></div></div>
+<div id="list"></div>
+
+<div class="how" id="how"><div class="wrap">
+  <h2>Как проходит работа</h2>
+  <ol>
+    <li><h3>Разговор</h3><p>Выясняем, кто ваши клиенты и что они должны сделать на сайте. После этого называю цену и срок.</p></li>
+    <li class="pay"><h3>Начало</h3><p>Фиксируем состав работ в переписке, собираем тексты и фотографии.</p><b>50% оплаты</b></li>
+    <li><h3>Проверка</h3><p>Присылаю тестовую ссылку. Вы смотрите сайт с телефона и компьютера и пишете, что поправить.</p></li>
+    <li class="pay"><h3>Запуск</h3><p>Переношу сайт на ваш домен, проверяю формы, передаю файлы и доступы.</p><b>50% оплаты</b></li>
+  </ol>
+</div></div>
+
+<div class="faq" id="faq"><div class="wrap">
+  <h2>Частые вопросы</h2>
+  <div>
+    <details open><summary>Что нужно от меня?</summary><p>Фотографии, цены, контакты и пара слов о том, чем вы занимаетесь. Если текстов нет, подготовлю черновик по вашим ответам, а вы поправите.</p></details>
+    <details><summary>Кому принадлежит сайт?</summary><p>Вам. Домен и хостинг оформляются на вас, после оплаты вы получаете все файлы и доступы.</p></details>
+    <details><summary>Куда приходят заявки?</summary><p>Туда, где вам удобно их читать: в Telegram или на почту. Перед запуском вместе отправим пробную заявку.</p></details>
+    <details><summary>Смогу ли я сам менять цены и тексты?</summary><p>Да. Скажите об этом в начале: от того, как часто и что вы меняете, зависит, как устроить сайт внутри.</p></details>
+    <details><summary>Сколько платить каждый месяц?</summary><p>Только за хостинг и раз в год за домен, напрямую их продавцам. Мне ежемесячно платить не нужно.</p></details>
+  </div>
+</div></div>
+
+<div class="talk" id="talk"><div class="wrap">
+  <div><h2>Расскажите о своём сайте</h2><p>Ответьте на четыре вопроса, и получится готовое сообщение. Отправьте его мне, а я вернусь с ценой и сроком.</p><p id="direct"></p></div>
+  <form id="form">
+    <label>Что нужно<select id="kind"><option>Лендинг</option><option>Сайт-визитка</option><option>Сайт с записью</option><option>Сайт с бронированием</option><option>Каталог или магазин</option><option>Сайт-приглашение</option><option>Доработка сайта</option></select></label>
+    <label>Когда<select id="term"><option>За две недели</option><option>В течение месяца</option><option>Не срочно</option></select></label>
+    <fieldset class="wide" id="ready"><legend>Что уже есть</legend><label><input type="checkbox" id="r1" value="тексты">Тексты</label><label><input type="checkbox" id="r2" value="фотографии">Фотографии</label><label><input type="checkbox" id="r3" value="логотип">Логотип</label><label><input type="checkbox" id="r4" value="домен">Домен</label></fieldset>
+    <label class="wide">Чем занимаетесь<input type="text" id="about" placeholder="Например: груминг, Казань"></label>
+    <label class="wide">Сообщение<textarea id="msg" rows="6"></textarea></label>
+    <button class="btn wide" id="send">Скопировать и открыть Telegram</button>
+    <p class="wide" id="said" role="status" hidden></p>
+  </form>
+</div></div>
+</main>
+<footer><div class="wrap"><span data-name>Разработка сайтов</span><span id="foot"></span></div></footer>
+
+<script src="contacts.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const works = [
+    { id: "detailing", color: "#1437c8", name: "Блик", kind: "Сайт детейлинг-центра с расчётом цены и записью",
+      inside: ["Сравнение кузова до и после: линию можно двигать", "Цена считается сразу по классу машины и услугам", "Запись на день и время"] },
+    { id: "baza", color: "#12332f", name: "Тихая вода", kind: "Сайт базы отдыха с бронированием",
+      inside: ["Выбор домика с ограничением по гостям", "Расчёт за выбранные ночи вместе с баней", "Даты в прошлом выбрать нельзя"] },
+    { id: "svadba", color: "#5e0f2c", name: "Вера и Илья", kind: "Сайт-приглашение на свадьбу",
+      inside: ["Обратный отсчёт до церемонии", "Программа дня и цвета для нарядов", "Ответ гостя с выбором горячего"] },
+  ];
+  $("list").innerHTML = works.map(w => `<section class="work" style="background:${w.color}"><div class="wrap">
+    <a class="shot" href="works/${w.id}.html" tabindex="-1" aria-hidden="true"><div class="screen"><img src="img/${w.id}.jpg" width="1600" height="1000" alt=""></div><div class="phone"><img src="img/${w.id}-m.jpg" width="624" height="1280" alt=""></div></a>
+    <div><h2>${w.name}</h2><p class="kind">${w.kind}</p><ul>${w.inside.map(t => `<li>${t}</li>`).join("")}</ul><a class="btn" href="works/${w.id}.html">Открыть сайт</a></div>
+  </div></section>`).join("");
+
+  const me = typeof CONTACTS === "undefined" ? {} : CONTACTS;
+  const tg = (me.telegram || "").trim().replace(/^(https?:\/\/)?(t\.me\/)?@?/, "");
+  const mail = (me.email || "").trim();
+  $("setup").hidden = !!tg && !!me.name;
+  if (me.name) { document.querySelectorAll("[data-name]").forEach(e => e.textContent = me.name); document.title = me.name + ", сайты для небольшого бизнеса"; }
+  const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });
+  for (const box of [$("direct"), $("foot")]) {
+    if (tg) box.append(link("https://t.me/" + tg, "@" + tg));
+    if (tg && mail) box.append(", ");
+    if (mail) box.append(link("mailto:" + mail, mail));
+  }
+  if (tg || mail) $("direct").prepend("Или напишите сразу: ");
+
+  let edited = false;
+  const compose = () => {
+    if (edited) return;
+    const have = [...document.querySelectorAll("#ready input:checked")].map(e => e.value).join(", ");
+    $("msg").value = `Здравствуйте! Нужен сайт.\nЧто: ${$("kind").value.toLowerCase()}\nКогда: ${$("term").value.toLowerCase()}\nУже есть: ${have || "пока ничего"}` + ($("about").value.trim() ? `\nЧем занимаюсь: ${$("about").value.trim()}` : "");
+  };
+  $("msg").oninput = () => edited = true;
+  for (const id of ["kind", "term", "ready"]) $(id).onchange = compose;
+  $("about").oninput = compose;
+  compose();
+  $("form").onsubmit = async e => {
+    e.preventDefault();
+    let copied = true;
+    try { await navigator.clipboard.writeText($("msg").value); } catch { copied = false; $("msg").select(); }
+    $("said").textContent = (copied ? "Сообщение скопировано." : "Скопируйте выделенный текст.") + (tg ? " Вставьте его в открывшийся чат и отправьте." : "");
+    $("said").hidden = false;
+    if (tg) window.open(`https://t.me/${tg}?text=${encodeURIComponent($("msg").value)}`, "_blank", "noopener");
+  };
+}
+</script>
+</body>
+</html>
