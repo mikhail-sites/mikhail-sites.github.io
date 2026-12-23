@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вера и Илья, приглашение на свадьбу</title>
+<meta name="description" content="Сайт-приглашение: программа дня, дресс-код и ответ гостя.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:wght@500;700&display=swap">
+<style>
+:root { --wine: #5e0f2c; --deep: #410a1e; --blush: #ffe6e0; --berry: #d3274c; --leaf: #53683a; --ink: #3a0a1b; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 500 21px/1.45 "Cormorant Garamond", Georgia, serif; color: var(--ink); background: var(--wine); overflow-x: clip; }
+h1, h2 { font-family: "Marck Script", cursive; font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(42px, 6vw, 64px); }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+.first { min-height: 100svh; display: grid; place-items: center; padding: 28px 16px; }
+.card { position: relative; width: min(620px, 100%); aspect-ratio: 5 / 6.4; background: var(--blush); box-shadow: 0 30px 0 -14px var(--deep); display: grid; place-items: center; text-align: center; }
+.card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card div { position: relative; width: 62%; }
+h1 { font-size: clamp(50px, 11.5vw, 92px); }
+h1 span { display: block; font-size: .5em; margin: .12em 0; color: var(--berry); }
+.card p { margin: 18px 0 0; font-size: clamp(19px, 3.4vw, 25px); }
+.card a { display: inline-block; margin-top: 18px; color: var(--berry); font-weight: 700; padding: 8px; }
+.timer { color: var(--blush); text-align: center; padding-block: 20px 72px; }
+.timer ul { display: flex; justify-content: center; gap: clamp(20px, 6vw, 64px); list-style: none; margin: 22px 0 0; padding: 0; }
+.timer b { display: block; font-size: clamp(46px, 9vw, 84px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.plan { background: var(--blush); padding-block: clamp(52px, 8vw, 96px); }
+.plan .wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 34px 60px; }
+.plan ol { list-style: none; margin: 0; padding: 0; }
+.plan li { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #dfb3ab; }
+.plan time { font-weight: 700; font-size: 27px; color: var(--berry); font-variant-numeric: lining-nums; }
+.dress { background: var(--leaf); color: #fff; padding-block: clamp(48px, 7vw, 84px); }
+.dress ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; list-style: none; margin: 30px 0 0; padding: 0; }
+.dress li { height: 150px; display: flex; align-items: end; padding: 12px; }
+.answer { color: var(--blush); padding-block: clamp(52px, 8vw, 96px); }
+.answer .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 34px 60px; }
+form { display: grid; gap: 20px; }
+form label, legend { font-weight: 700; }
+form input[type=text], form select { display: block; width: 100%; margin-top: 6px; min-height: 54px; border: 0; border-radius: 0; padding: 10px 14px; font: inherit; color: var(--ink); background: var(--blush); }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+fieldset label { font-weight: 500; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+fieldset input { width: 22px; height: 22px; accent-color: var(--berry); }
+button { font: 700 22px/1 "Cormorant Garamond", serif; min-height: 58px; border: 0; background: var(--berry); color: #fff; cursor: pointer; }
+button:hover { background: #e23b5f; }
+#thanks { margin: 0; background: var(--blush); color: var(--ink); padding: 16px 18px; }
+footer { color: var(--blush); padding: 0 16px 30px; text-align: center; font-size: 17px; }
+@media (max-width: 760px) { .plan .wrap, .answer .wrap { grid-template-columns: 1fr; } .dress ul { grid-template-columns: 1fr; } .dress li { height: 62px; align-items: center; } .plan li { grid-template-columns: 78px 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="first"><div class="card">
+    <svg id="wreath" viewBox="0 0 500 640" aria-hidden="true"></svg>
+    <div><h1>Вера<span>и</span>Илья</h1><p>приглашают вас на свадьбу<br>21 августа 2027 года</p><a href="#answer">Ответить на приглашение</a></div>
+  </div></section>
+  <section class="timer"><div class="wrap"><h2>До встречи осталось</h2><ul id="left"></ul></div></section>
+  <section class="plan"><div class="wrap"><h2>Программа дня</h2><ol>
+    <li><time>14:30</time><span>Встречаем гостей в саду: лимонад, лёгкие закуски и живая гитара.</span></li>
+    <li><time>15:30</time><span>Церемония под старой липой. Просим прийти за десять минут.</span></li>
+    <li><time>16:30</time><span>Общие фотографии, а потом прогулка у воды.</span></li>
+    <li><time>17:30</time><span>Праздничный ужин в шатре.</span></li>
+    <li><time>21:00</time><span>Танцы, торт и огни в саду.</span></li>
+  </ol></div></section>
+  <section class="dress"><div class="wrap"><h2>В каких цветах прийти</h2><ul>
+    <li style="background:#5e0f2c">Вишнёвый</li><li style="background:#a8455b">Пыльная роза</li><li style="background:#f0b9a8;color:#3a0a1b">Персиковый</li><li style="background:#8a9b63;color:#17200b">Оливковый</li><li style="background:#e8d9b5;color:#3a0a1b">Песочный</li>
+  </ul></div></section>
+  <section class="answer" id="answer"><div class="wrap">
+    <div><h2>Вы придёте?</h2><p>Ответьте, пожалуйста, до 1 августа, чтобы мы заказали ужин на всех.</p><p>Усадьба «Липовый сад», Садовая улица, 7</p></div>
+    <form id="form">
+      <label>Ваше имя<input type="text" id="guest" autocomplete="name" required></label>
+      <fieldset><legend>Ответ</legend><label><input type="radio" name="come" id="yes" value="yes" checked> Приду</label><label><input type="radio" name="come" id="pair" value="pair"> Приду с парой</label><label><input type="radio" name="come" id="no" value="no"> Не смогу</label></fieldset>
+      <label id="foodBox">Горячее<select id="food"><option>Рыба</option><option>Мясо</option><option>Овощи на гриле</option></select></label>
+      <button>Отправить ответ</button><p id="thanks" role="status" hidden></p>
+    </form>
+  </div></section>
+</main>
+<footer>Демонстрационный сайт. Имена, дата и место вымышлены.</footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // Венок: ветки идут по овалу, листья чередуются с ягодами.
+  const N = 64, parts = [];
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2, x = 250 + Math.cos(a) * 205, y = 320 + Math.sin(a) * 272, deg = a * 180 / Math.PI + 90;
+    const size = 30 + (i * 7) % 18, colors = ["#53683a", "#7d9156", "#3d5130"];
+    for (const side of [-1, 1]) parts.push(`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(deg + side * (34 + (i * 11) % 22)).toFixed(1)})" d="M0 0C${size * .34} ${-size * .3} ${size * .3} ${-size * .8} 0 ${-size}C${-size * .3} ${-size * .8} ${-size * .34} ${-size * .3} 0 0Z" fill="${colors[(i + (side > 0)) % 3]}"/>`);
+    if (i % 4 === 1) { const r = 7 + i % 3 * 2, k = i % 8 === 1 ? .9 : 1.09, bx = 250 + Math.cos(a) * 205 * k, by = 320 + Math.sin(a) * 272 * (k > 1 ? 1.05 : .92); parts.push(`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r}" fill="#d3274c"/><circle cx="${(bx - r * .3).toFixed(1)}" cy="${(by - r * .35).toFixed(1)}" r="${(r * .28).toFixed(1)}" fill="#ffd4cf"/>`); }
+  }
+  const flower = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 60, 120, 180, 240, 300].map(d => `<path transform="rotate(${d})" d="M0 0C26 -12 28 -46 0 -54C-28 -46 -26 -12 0 0Z" fill="${c}"/>`).join("")}${[30, 90, 150, 210, 270, 330].map(d => `<path transform="rotate(${d})" d="M0 0C15 -8 16 -28 0 -33C-16 -28 -15 -8 0 0Z" fill="#ffc2b5"/>`).join("")}<circle r="9" fill="#5e0f2c"/></g>`;
+  $("wreath").innerHTML = `<ellipse cx="250" cy="320" rx="205" ry="272" fill="none" stroke="#3d5130" stroke-width="3"/>${parts.join("")}
+    ${flower(86, 508, 1.15, "#d3274c")}${flower(150, 566, .85, "#f0877f")}${flower(48, 440, .72, "#f0877f")}${flower(414, 132, 1.1, "#d3274c")}${flower(352, 74, .8, "#f0877f")}${flower(454, 204, .7, "#f0877f")}`;
+
+  const day = new Date(2027, 7, 21, 14, 30);
+  const word = (n, f) => f[n % 100 > 10 && n % 100 < 20 ? 2 : n % 10 === 1 ? 0 : n % 10 > 1 && n % 10 < 5 ? 1 : 2];
+  const tick = () => {
+    const min = Math.max(0, Math.floor((day - Date.now()) / 60000)), v = [Math.floor(min / 1440), Math.floor(min / 60) % 24, min % 60];
+    const names = [["день", "дня", "дней"], ["час", "часа", "часов"], ["минута", "минуты", "минут"]];
+    $("left").innerHTML = v.map((n, i) => `<li><b>${n}</b>${word(n, names[i])}</li>`).join("");
+  };
+  tick(); setInterval(tick, 15000);
+  $("form").onchange = () => $("foodBox").hidden = $("no").checked;
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    $("thanks").textContent = `${$("guest").value.trim()}, ${$("no").checked ? "жаль, что не получится. Будем скучать!" : "спасибо, ждём вас!"} Это демо-версия, ответ никуда не отправлен.`;
+    $("thanks").hidden = false;
+  };
+}
+</script>
+</body>
+</html>

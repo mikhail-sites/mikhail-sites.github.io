@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихая вода, база отдыха</title>
+<meta name="description" content="Домики у озера, баня и лодки. Выбор домика, расчёт цены и бронирование.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;700&display=swap">
+<style>
+:root { --pine: #12332f; --lake: #1f6a70; --glow: #ffb56b; --rose: #f27d72; --ink: #10211f; --mist: #fbe3d4; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 16px/1.6 Geologica, "Segoe UI", sans-serif; color: var(--ink); background: #fff; overflow-x: clip; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+h1, h2, h3 { line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+h1 { font-size: clamp(38px, 6vw, 72px); }
+h2 { font-size: clamp(30px, 4vw, 46px); }
+h3 { font-size: 22px; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.btn { display: inline-block; border: 0; border-radius: 999px; background: var(--glow); color: #2b1400; font: 600 16px/1 Geologica, sans-serif; padding: 17px 28px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #ffc78d; }
+
+.top { position: relative; min-height: min(860px, 100svh); color: #fff; background: #33406b; overflow: hidden; display: flex; flex-direction: column; }
+.top > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.top .wrap { position: relative; width: 100%; }
+nav { display: flex; align-items: center; gap: 28px; padding-block: 22px; }
+nav strong { font-size: 21px; margin-right: auto; }
+nav a:not(.btn) { color: #fff; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hello { padding-top: clamp(24px, 6vh, 64px); }
+.hello p { font-size: 19px; max-width: 40ch; margin: 18px 0 26px; }
+
+section { padding-block: clamp(48px, 7vw, 96px); }
+.houses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
+.houses label { cursor: pointer; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--mist); }
+.houses input { position: absolute; opacity: 0; }
+.houses svg { display: block; width: 100%; height: auto; }
+.houses div { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+.houses p { margin: 8px 0 16px; }
+.houses b { margin-top: auto; font-size: 19px; }
+.houses label:has(:checked) { background: var(--lake); color: #fff; }
+.houses label:has(:focus-visible) { outline: 3px solid var(--rose); outline-offset: 3px; }
+
+.book { background: var(--pine); color: #fff; }
+.book .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px 64px; align-items: start; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+form label { font-weight: 600; }
+form input, form select { display: block; width: 100%; margin-top: 7px; min-height: 52px; border: 0; border-radius: 12px; padding: 12px 14px; font: inherit; color: var(--ink); background: #fff; }
+.wide { grid-column: 1 / -1; }
+.check { display: flex; gap: 12px; align-items: center; }
+.check input { width: 22px; min-height: 22px; margin: 0; accent-color: var(--rose); }
+.bill { background: var(--mist); color: var(--ink); border-radius: 18px; padding: 28px; }
+.bill dl { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; margin: 18px 0; }
+.bill dd { margin: 0; text-align: right; font-weight: 600; }
+.total { font-size: 42px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.note { margin: 14px 0 0; }
+
+.day { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px 64px; }
+.day ul { list-style: none; margin: 0; padding: 0; }
+.day li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid #d9c4b6; }
+.day time { font-weight: 700; color: #a63d33; font-size: 19px; }
+footer { background: var(--mist); padding-block: 26px; font-size: 14px; }
+@media (max-width: 860px) { .houses, .book .wrap, .day { grid-template-columns: 1fr; } nav a:not(.btn) { display: none; } .top { min-height: 720px; } }
+@media (max-width: 480px) { form { grid-template-columns: 1fr; } .day li { grid-template-columns: 70px 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <svg id="scene" viewBox="0 0 1440 860" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <nav><strong>Тихая вода</strong><a href="#houses">Домики</a><a href="#day">Чем заняться</a><a class="btn" href="#book">Забронировать</a></nav>
+    <div class="hello"><h1>Выходные у озера, где не ловит работа</h1><p>Тёплые домики на берегу, баня с видом на воду и лодка под окном. Два часа от города.</p><a class="btn" href="#houses">Выбрать домик</a></div>
+  </div>
+</header>
+
+<section id="houses"><div class="wrap"><h2>Выберите домик</h2><div class="houses" id="cards"></div></div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div><h2>Проверьте даты и цену</h2>
+    <form id="form">
+      <label>Заезд<input type="date" id="from" required></label>
+      <label>Выезд<input type="date" id="to" required></label>
+      <label>Гостей<select id="guests"></select></label>
+      <label>Телефон<input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+      <label class="wide check"><input type="checkbox" id="sauna" checked> Баня на вечер, 4 500 ₽</label>
+      <button class="btn wide">Забронировать</button>
+    </form></div>
+  <aside class="bill" aria-live="polite"><h3 id="bHouse"></h3><dl id="bLines"></dl><div class="total" id="bTotal"></div><p class="note" id="bNote" role="status"></p></aside>
+</div></section>
+
+<section id="day"><div class="wrap day">
+  <h2>Как может пройти суббота</h2>
+  <ul>
+    <li><time>9:00</time><span>Завтрак приносят к домику: каша, сырники, термос с чаем.</span></li>
+    <li><time>11:00</time><span>Лодка или сапборд. Спасательные жилеты есть и для детей.</span></li>
+    <li><time>15:00</time><span>Лесная тропа вокруг озера, шесть километров без подъёмов.</span></li>
+    <li><time>19:00</time><span>Баня на дровах и прыжок в воду с мостков.</span></li>
+    <li><time>21:00</time><span>Костёр у берега. Дрова, решётка и пледы уже ждут.</span></li>
+  </ul>
+</div></section>
+<footer><div class="wrap">Демонстрационный сайт. База отдыха, цены и телефон вымышлены: +7 (000) 000-00-00.</div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const rub = n => n.toLocaleString("ru") + " ₽";
+  const pine = (x, y, h, c) => { const w = h * .36; return `<path fill="${c}" d="M${x} ${y - h}L${x + w * .45} ${y - h * .6}L${x + w * .24} ${y - h * .6}L${x + w * .75} ${y - h * .3}L${x + w * .4} ${y - h * .3}L${x + w} ${y}L${x - w} ${y}L${x - w * .4} ${y - h * .3}L${x - w * .75} ${y - h * .3}L${x - w * .24} ${y - h * .6}L${x - w * .45} ${y - h * .6}Z"/>`; };
+  const row = (n, y, h, c, seed) => Array.from({ length: n }, (_, i) => pine(i * 1500 / n - 20 + (i * seed) % 31, y + (i * seed) % 9, h * (.72 + ((i * seed) % 40) / 100), c)).join("");
+  const cabin = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-92 0L0 -170L92 0Z" fill="#3a1f1c"/><path d="M-70 0L0 -134L70 0Z" fill="#8a4a33"/><path d="M0 -170L92 0L108 0L8 -178Z" fill="#241110"/><path d="M-34 -14L-34 -62L0 -118L34 -62L34 -14Z" fill="#ffd08a"/><path d="M-34 -62H34M0 -118V-14" stroke="#8a4a33" stroke-width="5"/><rect x="-104" y="0" width="208" height="10" fill="#241110"/></g>`;
+  $("scene").innerHTML = `<defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33406b"/><stop offset=".45" stop-color="#a4587f"/><stop offset=".75" stop-color="#f27d72"/><stop offset="1" stop-color="#ffc27d"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98573"/><stop offset=".35" stop-color="#6d5d7d"/><stop offset="1" stop-color="#143d47"/></linearGradient></defs>
+    <rect width="1440" height="640" fill="url(#sky)"/><circle cx="1010" cy="505" r="58" fill="#ffe3ad"/>
+    <path d="M0 520C160 440 300 470 430 500C600 400 760 430 900 505C1080 430 1260 420 1440 500V640H0Z" fill="#8d5278"/>
+    <path d="M0 566C220 500 420 540 620 560C860 510 1120 520 1440 560V650H0Z" fill="#5c4468"/>
+    ${row(46, 632, 96, "#33405a", 17)}${row(34, 646, 138, "#1d3a45", 23)}
+    <rect y="640" width="1440" height="220" fill="url(#water)"/>
+    <g fill="#ffd9a0">${Array.from({ length: 11 }, (_, i) => `<rect x="${1010 - 60 + (i * 29) % 34 - i * 2}" y="${652 + i * 15}" width="${96 - (i * 19) % 50}" height="4" rx="2" opacity="${.85 - i * .06}"/>`).join("")}</g>
+    <path d="M700 648C860 628 1240 630 1440 640V676C1240 662 900 664 700 648Z" fill="#12332f"/>
+    ${cabin(1160, 646, .86)}${cabin(1330, 652, 1.05)}
+    <path d="M880 662L1010 662L960 720L800 720Z" fill="#5a3527"/><path d="M800 720H960V728H800Z" fill="#2c1712"/>
+    <path d="M610 742C650 768 760 768 800 742L786 734H624Z" fill="#b8402f"/><path d="M610 742C650 768 760 768 800 742L796 740C750 752 660 752 614 740Z" fill="#6b1f18"/>
+    <path d="M0 860V742C140 760 260 800 380 860Z" fill="#0b2320"/>${pine(60, 800, 330, "#0b2320")}${pine(170, 830, 260, "#0e2b27")}${pine(268, 858, 190, "#0b2320")}`;
+
+  const houses = [
+    { name: "Шалаш", text: "Треугольный домик для двоих, кровать под самой крышей.", price: 6900, max: 2, wall: "#8a4a33", sky: "#f7a07c" },
+    { name: "Береговой", text: "Две спальни, терраса и собственный мостик к воде.", price: 11900, max: 5, wall: "#1f6a70", sky: "#f27d72" },
+    { name: "Большой", text: "Три спальни, камин и стол на десять человек.", price: 18900, max: 10, wall: "#33406b", sky: "#ffb56b" },
+  ];
+  const art = (h, i) => `<svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="230" fill="${h.sky}"/><circle cx="${90 + i * 100}" cy="72" r="30" fill="#ffe9c4"/>
+    ${[20, 70, 330, 380].map((x, k) => pine(x, 196, 120 + k * 12, "#12332f")).join("")}<rect y="190" width="400" height="40" fill="#12332f"/>
+    ${i === 0 ? cabin(200, 194, .95) : `<rect x="${200 - 60 - i * 24}" y="112" width="${120 + i * 48}" height="82" fill="${h.wall}"/><path d="M${116 - i * 24} 116L200 ${64 - i * 6}L${284 + i * 24} 116Z" fill="#241110"/>
+      ${Array.from({ length: i + 2 }, (_, k) => `<rect x="${200 - (i + 2) * 21 + k * 42 + 6}" y="132" width="30" height="36" fill="#ffd08a"/>`).join("")}`}</svg>`;
+  $("cards").innerHTML = houses.map((h, i) => `<label><input type="radio" name="house" id="house${i}" value="${i}" ${i === 1 ? "checked" : ""}>${art(h, i)}<div><h3>${h.name}</h3><p>${h.text} До ${h.max} гостей.</p><b>${rub(h.price)} за ночь</b></div></label>`).join("");
+
+  const local = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const plus = (s, n) => { const d = new Date(s + "T00:00"); d.setDate(d.getDate() + n); return local(d); };
+  const today = local(new Date()), friday = plus(today, (5 - new Date().getDay() + 7) % 7 || 7);
+  $("from").min = today; $("from").value = friday; $("to").value = plus(friday, 2);
+  const pickHouse = () => houses[document.querySelector("[name=house]:checked").value];
+  const guests = () => {
+    const h = pickHouse(), was = Math.min(+$("guests").value || 2, h.max);
+    $("guests").innerHTML = Array.from({ length: h.max }, (_, i) => `<option ${i + 1 === was ? "selected" : ""}>${i + 1}</option>`).join("");
+  };
+  const count = () => {
+    const h = pickHouse();
+    $("to").min = $("from").value ? plus($("from").value, 1) : today;
+    if ($("from").value && $("to").value <= $("from").value) $("to").value = plus($("from").value, 1);
+    const nights = Math.round((new Date($("to").value) - new Date($("from").value)) / 864e5) || 0;
+    const stay = nights * h.price, sauna = $("sauna").checked ? 4500 : 0;
+    $("bHouse").textContent = `Домик «${h.name}»`;
+    $("bLines").innerHTML = `<dt>Ночей: ${nights}</dt><dd>${rub(stay)}</dd>` + (sauna ? `<dt>Баня</dt><dd>${rub(sauna)}</dd>` : "");
+    $("bTotal").textContent = rub(stay + sauna);
+    $("bNote").textContent = "Отмена бесплатна за три дня до заезда.";
+  };
+  document.addEventListener("change", e => { if (e.target.name === "house") guests(); if (e.target.id !== "phone") count(); });
+  guests(); count();
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    $("bNote").textContent = "Готово: на рабочем сайте бронь ушла бы администратору. Это демо-версия, данные никуда не отправлены.";
+  };
+}
+</script>
+</body>
+</html>
