@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Маша, с Новым годом!</title>
+<meta name="description" content="Зажги окна в доме">
+<meta property="og:title" content="С Новым годом!">
+<meta property="og:description" content="Зажги окна в доме">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mikhail-sites.github.io/2027/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#101a38;--sky2:#2b2f63;--wall:#4a5273;--seam:#3d4564;--off:#1a2140;--lit:#ffc65c;--lit2:#ffe3a3;--snow:#eef2ff;--ink:#1b2140}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{min-height:100svh;background:linear-gradient(var(--sky),var(--sky2) 62%,#59508a);color:var(--snow);font-family:"Golos Text",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.scene{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:max(20px,env(safe-area-inset-top))}
+.house{--c:min(37px,9.6vw,4.4svh);position:relative;background:var(--wall);padding:calc(var(--c)*.4) calc(var(--c)*.4) 0;border-radius:3px 3px 0 0;box-shadow:0 0 90px #0b1230}
+.house:before{content:"";position:absolute;left:-7px;right:-7px;top:-9px;height:12px;background:var(--snow);border-radius:9px 12px 3px 3px}
+.grid{display:grid;grid-template-columns:repeat(9,var(--c));grid-auto-rows:var(--c)}
+.w{appearance:none;border:0;padding:0;background:none;display:grid;place-items:center;box-shadow:inset -1px -1px 0 var(--seam);position:relative;font:inherit}
+.w i{display:block;width:62%;height:68%;background:var(--off);border-radius:1px;position:relative;overflow:hidden;transition:background .5s,box-shadow .5s}
+.w i:after{content:"";position:absolute;left:46%;top:0;bottom:0;width:2px;background:var(--wall)}
+.w.on i{background:linear-gradient(var(--lit2),var(--lit));box-shadow:0 0 14px #ffc65c99}
+button.w{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.w:not(.on) i{animation:call 1.7s ease-in-out infinite}
+button.w:nth-of-type(2n):not(.on) i{animation-delay:.5s}
+button.w:focus-visible{outline:3px solid #fff;outline-offset:-2px;z-index:2}
+@keyframes call{0%,100%{background:#2a3159}50%{background:#a9803f;box-shadow:0 0 12px #ffc65c80}}
+.door{height:calc(var(--c)*1.05);display:flex;justify-content:center;align-items:flex-end}
+.door b{display:block;width:calc(var(--c)*1.1);height:calc(var(--c)*.9);background:#2a3054;border-radius:2px 2px 0 0;box-shadow:0 calc(var(--c)*-.12) 0 calc(var(--c)*.05) #39415f}
+.ground{position:relative;z-index:1;width:100%;background:var(--snow);color:var(--ink);padding:22px 22px max(24px,env(safe-area-inset-bottom));min-height:218px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;border-radius:50% 50% 0 0/26px 26px 0 0}
+.ground p{font-size:20px;line-height:1.38;font-weight:500;max-width:19em;margin:0 auto;text-wrap:balance}
+.ground .from{font-weight:600;margin-top:4px}
+.ground .in{width:100%}
+.ground small{font-size:15px;color:#565d80;margin-top:10px;min-height:1.3em}
+h1{font:400 clamp(24px,6.7vw,36px)/1.15 "Dela Gothic One","Golos Text",sans-serif;text-wrap:balance;margin-bottom:10px}
+.time{font-variant-numeric:tabular-nums}
+.again{margin-top:12px;border:0;background:var(--ink);color:#fff;font:600 16px "Golos Text",sans-serif;padding:12px 20px;border-radius:10px;cursor:pointer}
+.again:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.in{animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(9px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}button.w:not(.on) i{background:#a9803f}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="house"><div class="grid" id="g"></div><div class="door"><b></b></div></div>
+  <section class="ground" id="t" aria-live="polite"></section>
+</main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+/* Всё личное меняется здесь */
+const CARD={
+  name:'Маша', from:'Дима',
+  start:'Маша, в этом доме не спят пять окон. Зажги их.',
+  wishes:['Пусть на кухне всегда будет с кем поболтать за чаем.',
+          'Пусть кот хоть раз даст поспать до десяти.',
+          'Сдай сессию с первого раза. Ты точно сможешь.',
+          'Съезди наконец на море. Третий год собираешься!',
+          'И звони почаще. Я скучаю.'],
+  end:'Весь дом за тебя болеет. Пусть этот год будет твоим.'
+};
+const D={2:['111','001','111','100','111'],0:['111','101','101','101','111'],7:['111','001','010','010','010']};
+const on=new Set();
+[[2,1,1],[0,5,1],[2,1,7],[7,5,7]].forEach(([d,x,y])=>D[d].forEach((r,j)=>[...r].forEach((c,i)=>c==='1'&&on.add((y+j)*9+x+i))));
+const asks=[10,34,46,65,87].filter(i=>on.has(i));
+const g=document.getElementById('g'),t=document.getElementById('t');let left,done;
+const say=h=>{t.innerHTML='<div class="in">'+h+'</div>'};
+const esc=s=>s.replace(/[<&]/g,c=>({'<':'&lt;','&':'&amp;'}[c]));
+const word=n=>n===1?'Осталось одно окно':'Осталось окон: '+n;
+function build(){
+  g.innerHTML='';left=asks.length;done=0;
+  for(let i=0;i<9*13;i++){
+    const k=asks.indexOf(i),e=document.createElement(k<0?'div':'button');
+    e.className='w';e.innerHTML='<i></i>';
+    if(k>=0){e.type='button';e.setAttribute('aria-label','Зажечь окно '+(k+1));e.onclick=()=>light(e)}
+    g.append(e);
+  }
+  say('<p>'+esc(CARD.start)+'</p><small>Нажми на мигающее окно</small>');
+}
+function light(e){
+  if(e.classList.contains('on'))return;
+  e.classList.add('on');say('<p>'+esc(CARD.wishes[done++])+'</p><small>'+(--left?word(left):'Смотри на дом')+'</small>');
+  if(!left)setTimeout(finale,2300);
+}
+function finale(){
+  const rest=[...on].filter(i=>!asks.includes(i)).sort(()=>Math.random()-.5);
+  rest.forEach((i,n)=>setTimeout(()=>g.children[i].classList.add('on'),n*70));
+  setTimeout(()=>{
+    say('<h1>'+esc(CARD.name)+', с Новым годом!</h1><p>'+esc(CARD.end)+'</p><p class="from">'+esc(CARD.from)+'</p><small class="time" id="c"></small><br><button class="again" type="button">Посмотреть ещё раз</button>');
+    t.querySelector('.again').onclick=build;tick();
+  },rest.length*70+500);
+}
+function tick(){
+  const c=document.getElementById('c');if(!c)return;
+  const s=Math.floor((new Date(2027,0,1)-Date.now())/1000);
+  if(s<=0){c.textContent='2027 уже наступил!';return}
+  const p=n=>String(n).padStart(2,'0');
+  c.textContent='До 2027 года: '+Math.floor(s/86400)+' дн. '+p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);
+  setTimeout(tick,1000);
+}
+build();
+const cv=document.getElementById('snow'),x=cv.getContext('2d');let F=[];
+function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;x.setTransform(r,0,0,r,0,0);F=Array.from({length:Math.min(90,innerWidth/6)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.9+.7,v:Math.random()*.7+.35,a:Math.random()*6}))}
+function fall(){x.clearRect(0,0,innerWidth,innerHeight);x.fillStyle='#fff';const end=innerHeight-t.offsetHeight+14;for(const f of F){f.y+=f.v;f.x+=Math.sin(f.a+=.012)*.35;if(f.y>end){f.y=-4;f.x=Math.random()*innerWidth}x.globalAlpha=.85;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(fall)}
+addEventListener('resize',size);size();fall();
+</script>
+</body>
+</html>
